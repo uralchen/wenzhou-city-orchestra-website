@@ -1,0 +1,56 @@
+{
+  "semester": "2025-2026",
+  "sourceLabel": "温州城交交响乐团乐队学院 2025-2026 年乐团排练课表（PDF 解析）",
+  "periods": [
+    { "period": 1, "startTime": "08:00", "endTime": "08:50" },
+    { "period": 2, "startTime": "09:00", "endTime": "09:50" },
+    { "period": 3, "startTime": "10:00", "endTime": "10:50" },
+    { "period": 4, "startTime": "11:00", "endTime": "11:50" },
+    { "period": 5, "startTime": "13:30", "endTime": "14:20" },
+    { "period": 6, "startTime": "14:30", "endTime": "15:20" },
+    { "period": 7, "startTime": "15:30", "endTime": "16:20" },
+    { "period": 8, "startTime": "16:30", "endTime": "17:20" },
+    { "period": 9, "startTime": "18:30", "endTime": "20:20" }
+  ],
+  "entries": [
+    { "weekDay": 1, "period": 1, "courseName": "国际交流技巧 II", "teacherName": "柴晓", "room": null },
+    { "weekDay": 1, "period": 2, "courseName": "音乐概论/欣赏 I", "teacherName": "徐一洲", "room": null },
+    { "weekDay": 1, "period": 3, "courseName": "基础指挥", "teacherName": "侯陌遥", "room": null },
+    { "weekDay": 1, "period": 5, "courseName": "文章赏析 I", "teacherName": "李欣雨", "room": null },
+    { "weekDay": 1, "period": 6, "courseName": "合唱", "teacherName": "林津津", "room": "排练厅" },
+    { "weekDay": 1, "period": 7, "courseName": "脑力激荡", "teacherName": "李欣雨", "room": null },
+    { "weekDay": 1, "period": 8, "courseName": "班会", "teacherName": "陈湘予/柴晓/黄成洁", "room": null },
+    { "weekDay": 1, "period": 9, "courseName": "交响乐团", "teacherName": "侯陌遥", "room": "排练厅" },
+
+    { "weekDay": 2, "period": 1, "courseName": "音乐概论/音乐史 II", "teacherName": "侯陌遥", "room": null },
+    { "weekDay": 2, "period": 2, "courseName": "音乐基础训练 III", "teacherName": "谷晨曦", "room": null },
+    { "weekDay": 2, "period": 3, "courseName": "音乐理论 I (乐理)", "teacherName": "黄奕轩", "room": null },
+    { "weekDay": 2, "period": 5, "courseName": "音乐教育概论", "teacherName": "池如淮", "room": null },
+    { "weekDay": 2, "period": 6, "courseName": "室内乐", "teacherName": "柴晓(弦乐)/徐一洲(管乐)", "room": null },
+    { "weekDay": 2, "period": 7, "courseName": "音乐概论/音乐史 III", "teacherName": "侯陌遥", "room": null },
+    { "weekDay": 2, "period": 8, "courseName": "体育活动", "teacherName": "陈湘予", "room": null },
+    { "weekDay": 2, "period": 9, "courseName": "乐团分部排练", "teacherName": "弦乐各部首席/徐一洲(管乐)", "room": "排练厅" },
+
+    { "weekDay": 3, "period": 1, "courseName": "音乐理论 III (曲式分析)", "teacherName": "黄奕轩", "room": null },
+    { "weekDay": 3, "period": 2, "courseName": "音乐理论 II (和声)", "teacherName": "黄奕轩", "room": null },
+    { "weekDay": 3, "period": 3, "courseName": "室内乐", "teacherName": "柴晓(弦乐)/徐一洲(管乐)", "room": null },
+    { "weekDay": 3, "period": 5, "courseName": "合唱", "teacherName": "林津津", "room": "排练厅" },
+    { "weekDay": 3, "period": 6, "courseName": "脑力激荡", "teacherName": "李欣雨", "room": null },
+    { "weekDay": 3, "period": 7, "courseName": "音乐基础训练 II", "teacherName": "谷晨曦", "room": null },
+    { "weekDay": 3, "period": 8, "courseName": "现代音乐 键盘/吉他/贝斯/架子鼓", "teacherName": "黄奕轩", "room": "现代乐团室/键盘室" },
+    { "weekDay": 3, "period": 9, "courseName": "交响乐团", "teacherName": "侯陌遥", "room": "排练厅" },
+
+    { "weekDay": 4, "period": 1, "courseName": "国际交流技巧 I", "teacherName": "柴晓", "room": null },
+    { "weekDay": 4, "period": 2, "courseName": "文章赏析 II", "teacherName": "黄成洁", "room": null },
+    { "weekDay": 4, "period": 3, "courseName": "文章赏析 I", "teacherName": "李欣雨", "room": null },
+    { "weekDay": 4, "period": 5, "courseName": "音乐美学/音乐表演", "teacherName": "池如淮", "room": null },
+    { "weekDay": 4, "period": 6, "courseName": "小组声乐", "teacherName": "林津津", "room": null },
+    { "weekDay": 4, "period": 7, "courseName": "现代乐团 I/II", "teacherName": "黄奕轩", "room": "现代乐团室" },
+    { "weekDay": 4, "period": 9, "courseName": "乐团分部排练", "teacherName": "弦乐各部首席/徐一洲(管乐)", "room": "排练厅" },
+
+    { "weekDay": 5, "period": 1, "courseName": "音乐基础训练 I", "teacherName": "谷晨曦", "room": null },
+    { "weekDay": 5, "period": 2, "courseName": "音乐理论 I (乐理)", "teacherName": "黄奕轩", "room": null },
+    { "weekDay": 5, "period": 5, "courseName": "班会", "teacherName": "陈湘予/柴晓/黄成洁", "room": null },
+    { "weekDay": 5, "period": 6, "courseName": "体育活动", "teacherName": "陈湘予", "room": null }
+  ]
+}

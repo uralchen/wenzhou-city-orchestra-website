@@ -1,0 +1,369 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Student {
+  id             Int      @id @default(autoincrement())
+  studentId      String   @unique
+  name           String
+  idCardLast6    String
+  passwordHash   String
+  major          String?   // 主修专业
+  minor          String?   // 辅修专业
+  elective       String?   // 任选/五选一
+  advisor        String?   // 指导教师
+  level          Int?      // 当前阶段
+  exemptedLevels String?   // 已豁免的阶段，用逗号分隔
+  gender         String?   // 性别
+  className      String?   // 班级
+  admissionYear  Int?      // 入学年份
+  status         String    @default("active") // 在读/休学/退学/毕业 (active, suspended, graduated)
+  photo          String?   // 头像
+  contactPhone   String?   // 联系电话
+  address        String?   // 地址
+  notes          String?   // 备注
+  enrollments    Enrollment[]
+  leaveRequests  LeaveRequest[]
+  rewardRecords  RewardRecord[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  studentSchedules StudentSchedule[]
+}
+
+model Teacher {
+  id             Int      @id @default(autoincrement())
+  teacherId      String   @unique
+  name           String
+  idCardLast6    String
+  passwordHash   String
+  title          String?
+  department     String?
+  instrument     String?   // 主教学科
+  bio            String?   // 简短简介
+  photo          String?   // 相对路径 /uploads/teachers/xxx 或云端URL
+  showOnSite     Boolean   @default(true)
+  tags           String?   // 以逗号分隔保存标签，例如 "专业课老师,合唱老师"
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  courses        Course[] @relation("TeacherCourses")
+}
+
+model Course {
+  id             Int      @id @default(autoincrement())
+  name           String
+  category       String   // 专业课、理论课、通识课、音乐必修课、排练课、室内乐、合唱、班会
+  subcategory    String?  // 主修、辅修、四选一、五选一、管弦乐等
+  level          Int      // 课程阶段
+  required       Boolean  // 是否必修
+  autoEnroll     Boolean  @default(false) // 是否自动选课（排练课、室内乐、合唱、班会）
+  maxStudents    Int?     // 最大选课人数
+  currentStudents Int     @default(0) // 当前选课人数
+  code           String?  // 课程代码（可空）
+  instrument     String?  // 乐器
+  teachFormat    String?  // one_to_one | group | theory | ensemble | general
+  enrolMode      String   @default("assigned") // assigned | elective
+  durationMinutes Int?    // 单次时长（分钟）
+  weeklyFrequency Int?    // 每周频次
+  roomHint       String?  // 教室/场地提示
+  status         String   @default("active") // draft|active|ended|disabled
+  createdAt      DateTime @default(now())
+  enrollments    Enrollment[]
+  teacherId      Int?
+  teacher        Teacher? @relation("TeacherCourses", fields: [teacherId], references: [id])
+}
+
+model Enrollment {
+  id          Int      @id @default(autoincrement())
+  student     Student  @relation(fields: [studentId], references: [id])
+  studentId   Int
+  course      Course   @relation(fields: [courseId], references: [id])
+  courseId    Int
+  grade       Float?
+  source      String   @default("manual") // manual | import | elective | auto
+  term        String?
+  createdAt   DateTime @default(now())
+}
+
+model Notification {
+  id          Int      @id @default(autoincrement())
+  title       String
+  content     String
+  department  String?
+  category    String   @default("student") // "public" for orchestra announcements, "student" for academy notifications
+  imageUrl    String?  // Optional image for public announcements
+  isRead      Boolean  @default(false) // For student notifications
+  createdAt   DateTime @default(now())
+}
+
+enum InquirySource {
+  WEBSITE
+  ACADEMY
+  CONCERT
+  VENUE
+  PARTNER
+}
+
+enum InquiryCategory {
+  GENERAL
+  ACADEMY_ADMISSION
+  CONCERT
+  VENUE_RENTAL
+  MEDIA
+  SPONSORSHIP
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  FOLLOWING
+  COMPLETED
+  ARCHIVED
+}
+
+model Inquiry {
+  id           String          @id @default(cuid())
+  source       InquirySource
+  category     InquiryCategory
+  name         String
+  phone        String?
+  email        String?
+  subject      String?
+  message      String
+  status       InquiryStatus   @default(NEW)
+  assignedToId Int?
+  assignedTo   User?           @relation("AssignedInquiries", fields: [assignedToId], references: [id])
+  notes        String?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+// Role-Based Access Control Models
+model Role {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  permissions RolePermission[]
+  users       User[]
+  createdAt   DateTime @default(now())
+}
+
+model RolePermission {
+  id         Int    @id @default(autoincrement())
+  role       Role   @relation(fields: [roleId], references: [id])
+  roleId     Int
+  permission String
+  createdAt  DateTime @default(now())
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  username      String   @unique
+  name          String
+  email         String?
+  phone         String?
+  passwordHash  String
+  roleId        Int?
+  role          Role?    @relation(fields: [roleId], references: [id])
+  tags          String?  // Teacher tags: "专业课老师,合唱老师" (comma-separated)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // 课表管理关系
+  scheduleSnapshots    ScheduleSnapshot[] @relation("ScheduleSnapshotCreator")
+  officialSchedules    OfficialSchedule[] @relation("OfficialSchedulePublisher")
+  assignedInquiries    Inquiry[]          @relation("AssignedInquiries")
+}
+
+// Course Assignment Management
+model CourseAssignment {
+  id        Int      @id @default(autoincrement())
+  courseId  Int
+  teacherId Int
+  term      String
+  schedule  String?  // JSON string for schedule details
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Enrolment Window Control
+model EnrolmentWindow {
+  id        Int      @id @default(autoincrement())
+  scope     String   // "global" | "student:<id>" | "class:<classid>"
+  open      Boolean  @default(false)
+  startAt   DateTime?
+  endAt     DateTime?
+  createdBy Int?     // User ID who created this
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Grade Upload and Approval System
+model GradeUpload {
+  id           Int      @id @default(autoincrement())
+  studentId    Int
+  courseId     Int
+  teacherId    Int
+  type         String   // "daily" | "midterm" | "final"
+  score        Float?
+  uploaded     Boolean  @default(false) // teacher pressed upload
+  uploadedAt   DateTime?
+  approved     Boolean  @default(false) // academic office approval
+  approvedBy   Int?     // User ID who approved
+  approvedAt   DateTime?
+  comment      String?  // Approval comment
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// Audit Logging
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  actorId   Int      // User ID who performed the action
+  action    String   // Action performed
+  entity    String   // Entity type (User, Course, Grade, etc.)
+  entityId  String?  // Entity ID
+  detail    String?  // Additional details
+  ip        String?  // IP address
+  createdAt DateTime @default(now())
+}
+
+// Push Available Courses
+model PushAvailable {
+  id          Int      @id @default(autoincrement())
+  studentId   Int
+  courseIds   String   // JSON array of course IDs
+  validUntil  DateTime?
+  createdBy   Int      // User ID who created this
+  createdAt   DateTime @default(now())
+}
+
+// Grade Ratio Settings
+model GradeRatio {
+  id           Int     @id @default(autoincrement())
+  courseId     Int?
+  dailyRatio   Float   @default(0.2)  // 20%
+  midtermRatio Float   @default(0.3)  // 30%
+  finalRatio   Float   @default(0.5)  // 50%
+  isGlobal     Boolean @default(false) // Global setting or course-specific
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// 教务处课表 Timetable
+model Timetable {
+  id          Int      @id @default(autoincrement())
+  semester    String
+  weekDay     Int      // 1..7 (Mon..Sun)
+  period      Int      // 节次 1..10
+  startTime   String?
+  endTime     String?
+  courseCode  String?
+  courseName  String
+  teacherId   Int?
+  teacherName String?
+  room        String?
+  tags        String?  // 课程标签 (JSON格式存储多个标签)
+  createdBy   Int?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  studentSchedules StudentSchedule[]
+}
+
+// 学生个人课表关联
+model StudentSchedule {
+  id          Int       @id @default(autoincrement())
+  studentId   Int
+  timetableId Int
+  mandatory   Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+
+  student     Student   @relation(fields: [studentId], references: [id])
+  timetable   Timetable @relation(fields: [timetableId], references: [id])
+}
+
+// 学务处相关模型
+model LeaveRequest {
+  id          Int      @id @default(autoincrement())
+  studentId   Int
+  studentName String
+  reason      String   // 请假原因
+  startDate   DateTime // 开始日期
+  endDate     DateTime // 结束日期
+  days        Int      // 请假天数
+  status      String   @default("pending") // pending, approved, rejected
+  attachment  String?  // 证明材料
+  reviewerId  Int?     // 审批人ID
+  reviewedAt  DateTime? // 审批时间
+  reviewNote  String?  // 审批备注
+  student     Student  @relation(fields: [studentId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model RewardRecord {
+  id          Int      @id @default(autoincrement())
+  studentId   Int
+  studentName String
+  type        String   // reward, punishment
+  title       String   // 标题
+  description String   // 描述
+  file        String?  // 附件
+  date        DateTime // 日期
+  student     Student  @relation(fields: [studentId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model StudentNotice {
+  id        Int      @id @default(autoincrement())
+  title     String   // 标题
+  content   String   // 内容
+  isPinned  Boolean  @default(false) // 是否置顶
+  expireAt  DateTime? // 过期时间
+  createdBy Int      // 创建人ID
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 课表快照
+model ScheduleSnapshot {
+  id        Int      @id @default(autoincrement())
+  semester  String   // 学期
+  data      String   // 课表数据JSON
+  version   Int      // 版本号
+  status    String   @default("saved") // saved, published
+  createdBy Int      // 创建人ID
+  creator   User     @relation("ScheduleSnapshotCreator", fields: [createdBy], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// 正式课表
+model OfficialSchedule {
+  id          Int      @id @default(autoincrement())
+  semester    String   // 学期
+  data        String   // 课表数据JSON
+  version     Int      // 版本号
+  status      String   @default("active") // active, inactive
+  publishedBy Int      // 发布人ID
+  publisher   User     @relation("OfficialSchedulePublisher", fields: [publishedBy], references: [id])
+  publishedAt DateTime // 发布时间
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// 订阅演出信息
+model Subscription {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  status    String   @default("active") // active, unsubscribed
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

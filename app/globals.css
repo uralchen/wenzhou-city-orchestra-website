@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-height: 64px;
+
+  /* Contemporary Classical — shared tokens */
+  --color-ink: #202321;
+  --color-paper: #f5f3ee;
+  --color-surface: #fffefb;
+  --color-brass: #a68a5b;
+  --color-muted: #747872;
+  --color-border: #e2dfd7;
+  --color-navy: #263b50;
+
+  /* Semantic aliases (compat with existing class usage) */
+  --color-public-primary: var(--color-ink);
+  --color-public-accent: var(--color-brass);
+  --color-public-bg: var(--color-paper);
+  --color-academy-primary: var(--color-navy);
+  --color-academy-bg: #f3f1ec;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --shadow-soft: 0 1px 2px rgba(32, 35, 33, 0.06);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-feature-settings: 'liga' 1, 'kern' 1;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink font-semibold tracking-tight;
+    line-height: 1.25;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-brass) 28%, white);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto max-w-6xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .page-shell {
+    @apply min-h-screen bg-paper text-ink;
+  }
+
+  .section-y {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.18em] text-muted;
+  }
+
+  .display-title {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink;
+  }
+
+  .section-title {
+    @apply text-2xl sm:text-3xl font-semibold tracking-tight text-ink;
+  }
+
+  .body-muted {
+    @apply text-muted leading-relaxed;
+  }
+
+  .surface-card {
+    @apply bg-surface border border-border rounded-md;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .rule {
+    @apply border-t border-border;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-sm px-5 py-2.5 text-sm font-medium text-white transition-colors;
+    background-color: var(--color-ink);
+  }
+
+  .btn-primary:hover {
+    background-color: color-mix(in srgb, var(--color-ink) 88%, white);
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center rounded-sm px-5 py-2.5 text-sm font-medium text-white transition-colors;
+    background-color: var(--color-brass);
+  }
+
+  .btn-accent:hover {
+    background-color: color-mix(in srgb, var(--color-brass) 88%, black);
+  }
+
+  .btn-academy {
+    @apply inline-flex items-center justify-center rounded-sm px-5 py-2.5 text-sm font-medium text-white transition-colors;
+    background-color: var(--color-navy);
+  }
+
+  .btn-academy:hover {
+    background-color: color-mix(in srgb, var(--color-navy) 88%, white);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-sm border border-border bg-surface px-5 py-2.5 text-sm font-medium text-ink hover:bg-paper;
+  }
+
+  .portal-shell {
+    background-color: var(--color-academy-bg);
+    color: var(--color-ink);
+  }
+
+  .portal-panel {
+    @apply bg-surface border border-border rounded-md;
+  }
+
+  .data-table {
+    @apply w-full text-sm;
+  }
+
+  .data-table th {
+    @apply border-b border-border bg-paper px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+
+  .data-table td {
+    @apply border-b border-border px-4 py-3 text-ink;
+  }
+
+  .data-table tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .status-pill {
+    @apply inline-flex items-center rounded-sm px-2 py-0.5 text-xs font-medium;
+  }
+}
+
+/* Minimal motion — prefer subtle transitions only */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.45s ease-out forwards;
+}
+
+.animate-fade-in-left,
+.animate-fade-in-right,
+.animate-slide-in-bottom,
+.animate-scale-in {
+  animation: fade-in-up 0.45s ease-out forwards;
+}
+
+.animate-float {
+  animation: none;
+}
+
+.hover-lift {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: none;
+  box-shadow: var(--shadow-soft);
+  border-color: color-mix(in srgb, var(--color-border) 70%, var(--color-ink));
+}
+
+.gradient-text {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: var(--color-ink);
+}
+
+.glass-effect {
+  background: var(--color-surface);
+  backdrop-filter: none;
+  border: 1px solid var(--color-border);
+}
+
+.card-shadow {
+  box-shadow: var(--shadow-soft);
+}
+
+.card-shadow:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-enhanced {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s ease;
+}
+
+.btn-enhanced::before {
+  display: none;
+}
+
+.table-enhanced {
+  border-collapse: collapse;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: none;
+  border: 1px solid var(--color-border);
+}
+
+.table-enhanced th {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table-enhanced td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color 0.15s ease;
+}
+
+.table-enhanced tr:hover td {
+  background-color: color-mix(in srgb, var(--color-paper) 70%, white);
+}
+
+.grade-excellent {
+  @apply text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-sm font-medium text-xs;
+}
+
+.grade-good {
+  @apply text-sky-800 bg-sky-50 px-2 py-0.5 rounded-sm font-medium text-xs;
+}
+
+.grade-average {
+  @apply text-amber-900 bg-amber-50 px-2 py-0.5 rounded-sm font-medium text-xs;
+}
+
+.grade-poor {
+  @apply text-orange-900 bg-orange-50 px-2 py-0.5 rounded-sm font-medium text-xs;
+}
+
+.grade-fail {
+  @apply text-red-800 bg-red-50 px-2 py-0.5 rounded-sm font-medium text-xs;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

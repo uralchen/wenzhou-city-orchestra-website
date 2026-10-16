@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: wcso-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: wcso
+      POSTGRES_PASSWORD: wcso
+      POSTGRES_DB: wcso
+    ports:
+      - "5432:5432"
+    volumes:
+      - wcso_pgdata:/var/lib/postgresql/data
+
+volumes:
+  wcso_pgdata:

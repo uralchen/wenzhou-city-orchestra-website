@@ -1,0 +1,388 @@
+{
+  "homepage": {
+    "videos": [
+      {
+        "id": 1761024080836,
+        "title": "温城交乐队学院",
+        "url": "/uploads/1761118032682-______.mp4",
+        "description": "拉赫马尼诺夫第二号钢琴协奏曲第一乐章"
+      },
+      {
+        "id": 1761117950458,
+        "title": "欢迎来到温城交乐队学院",
+        "url": "/uploads/1761118014442-_______6.21.mp4",
+        "description": "招生简章"
+      }
+    ],
+    "announcements": {
+      "0": {
+        "id": 1761118041633,
+        "title": "《梁祝》小提琴协奏之夜",
+        "date": "11月7号",
+        "tag": "演出公告",
+        "image": "",
+        "summary": "",
+        "isActive": true
+      },
+      "1": {
+        "id": 1761677011343,
+        "title": "新公告",
+        "date": "9.9",
+        "tag": "演出公告",
+        "image": "",
+        "summary": "123",
+        "isActive": false
+      },
+      "announcements": [
+        {
+          "id": 1763004024073,
+          "title": "新公告",
+          "date": "6。9",
+          "tag": "演出公告",
+          "image": "/uploads/1763004036715-_____.png",
+          "summary": "66666",
+          "isActive": false
+        }
+      ]
+    },
+    "recentConcerts": [],
+    "welcomeTitle": "欢迎来到温州城交交响乐团",
+    "introText": "温州城交交响乐团成立于2015年，是温州市唯一的职业交响乐团，由旅美指挥家池如淮发起组建。",
+    "features": [
+      {
+        "title": "专业教育",
+        "description": "提供世界一流的音乐教育",
+        "icon": "🎵"
+      },
+      {
+        "title": "丰富演出",
+        "description": "定期举办高质量音乐会",
+        "icon": "🎭"
+      },
+      {
+        "title": "国际视野",
+        "description": "培养具有国际竞争力的音乐人才",
+        "icon": "🌍"
+      }
+    ]
+  },
+  "about": {
+    "heroImage": "/uploads/1761673389714-28599d620e7d1f207d0bc351481fca.jpg",
+    "title": "关于温州城交交响乐团",
+    "description": "温州城交交响乐团成立于2015年，是温州市唯一的职业交响乐团，由旅美指挥家池如淮发起组建。乐团汇聚来自十余个国家的音乐家，以\"让交响乐在温州扎根\"为使命。",
+    "about": "温州城交交响乐团成立于2015年，是温州市唯一的职业交响乐团，由旅美指挥家池如淮发起组建。乐团汇聚来自十余个国家的音乐家，以\"让交响乐在温州扎根\"为使命，致力于推广古典音乐，培养音乐人才，为温州文化事业发展贡献力量。",
+    "roles": {
+      "director": [
+        {
+          "id": 1761675457529,
+          "name": "池如淮",
+          "title": "艺术总监",
+          "section": "艺术总监/首席指挥",
+          "bio": "池教授出生于台湾，现居美国，国际著名指挥家和作曲家，格莱美奖华人评委，曾任台湾省立交响乐团成员及音乐制作人。毕业于台湾艺术大学及美国威斯康辛州协和大学，现任美国加州行政研究学院教授。",
+          "photo": "/uploads/1763003546067-_____20251022160755_41_1.png",
+          "photoPosition": "50.84904855363086% 13.441672388799878%",
+          "isActive": true
+        }
+      ],
+      "conductor": [
+        {
+          "id": 1761675732208,
+          "name": "侯陌遥",
+          "title": "常任指挥",
+          "section": "常任指挥",
+          "bio": "侯陌遥，温城交交响乐团常任指挥，西安音乐学院硕士，国际小号协会会员，中国音乐家协会小号联合会理事。曾任美国南加州交响乐团小号首席，获多个音乐奖项，并在国内外多地演出交流。现为浙江省教育厅特聘专家。",
+          "photo": "/uploads/1763003606370-_____20251022160738_40_1.jpg",
+          "photoPosition": "85.31539475306008% 49.77035172045472%",
+          "isActive": true
+        }
+      ],
+      "principals": [
+        {
+          "name": "陈湘予",
+          "role": "各声部首席",
+          "title": "小提琴首席",
+          "instrument": "小提琴",
+          "bio": "温州城交交响乐团小提琴与中提琴教师，美国加州行政研究学院小提琴演奏博士生。主修小提琴、副修中提琴，毕业于辅仁大学，曾担任多支乐团首席，2024年与温州城交合作演出《梁祝》小提琴协奏曲。",
+          "section": "V i o l i n / V i o l a 温 州 城 交 交 响 乐 团 / ⼩ 提 琴 ⾸ 席",
+          "photo": "/uploads/1763003625505-_____20251022155841_29_1.jpg",
+          "photoPosition": "50.12088630998094% 0.16021972991531241%",
+          "isActive": true
+        },
+        {
+          "name": "赵光雯",
+          "role": "",
+          "title": "大提琴首席",
+          "instrument": "大提琴",
+          "bio": "克雷蒙大学音乐艺术博士，旧金山音乐学院音乐硕士。演出曲目涵盖古典、爵士、流行与音乐剧。曾任CGU Collegium Musicum巴洛克大提琴音乐手，创办Trio L'esprit并在美国与台湾举办多场音乐会。",
+          "section": "V i o l o n c e l l o 美 国 南 加 爱 乐 管 弦 乐 团 / ⼤ 提 琴 ⾸ 席 温 州 城 交 交 响 乐 团 / ⼤ 提 琴 ⾸ 席",
+          "photo": "/uploads/1763003682149-_____20251022155842_30_1.jpg",
+          "photoPosition": "center center",
+          "isActive": true
+        }
+      ]
+    },
+    "members": []
+  },
+  "concerts": {
+    "heroImage": "/uploads/1763004408858-6558.jpg_wh300.jpg",
+    "title": "演出公告",
+    "description": "精彩演出，不容错过",
+    "currentSeason": {
+      "0": {
+        "id": 1761675000001,
+        "title": "《梁祝》小提琴协奏之夜",
+        "date": "2024年12月15日",
+        "location": "温州大剧院",
+        "cover": "/uploads/1761674027626-6558.jpg_wh300.jpg",
+        "description": "经典小提琴协奏曲《梁祝》专场音乐会，由乐团首席小提琴家陈湘予独奏，指挥家池如淮执棒。",
+        "isActive": true
+      },
+      "1": {
+        "id": 1761675000002,
+        "title": "新年音乐会",
+        "date": "2024年12月31日",
+        "location": "温州音乐厅",
+        "cover": "",
+        "description": "迎接新年的特别音乐会，精选中外经典曲目，与观众共度美好时光。",
+        "isActive": true
+      },
+      "2": {
+        "id": 1761674601992,
+        "title": "新音乐会",
+        "date": "6.16",
+        "location": "温州大剧院",
+        "cover": "",
+        "isActive": false
+      },
+      "announcements": [],
+      "currentSeason": [
+        {
+          "id": 1763004507370,
+          "title": "新音乐会",
+          "date": "7979",
+          "location": "温州大剧院",
+          "cover": "/uploads/1763004521241-_____.png",
+          "isActive": false
+        }
+      ]
+    },
+    "past": [
+      {
+        "id": 1761675000003,
+        "title": "秋季交响音乐会",
+        "date": "2024年10月20日",
+        "location": "温州大剧院",
+        "cover": "",
+        "description": "秋季主题音乐会，演绎多首经典交响乐作品。",
+        "isActive": true
+      }
+    ],
+    "upcomingConcerts": [],
+    "announcements": []
+  },
+  "partners": {
+    "heroImage": "",
+    "title": "合作单位",
+    "description": "我们与众多知名机构建立了长期合作关系",
+    "partnerList": [
+      {
+        "id": 1761022227403,
+        "name": "温州szk弦乐工作室",
+        "logo": "/uploads/1761022287120-mmexport1668880831010.PNG",
+        "description": "录制厅、弦乐实习机构",
+        "website": "www.wenzhousuzuki.org.cn",
+        "isActive": true
+      }
+    ]
+  },
+  "academy": {
+    "backgroundImage": "/uploads/1761674644141-f538499bb96787a303f6cb83bf24cb.jpg",
+    "title": "温城交乐队学院",
+    "description": "温城交乐队学院致力于培养具有国际视野的青年音乐人才。",
+    "introText": "学院拥有世界一流的师资队伍和先进的教学设施，为学生提供最优质的音乐教育。",
+    "teachers": []
+  },
+  "navbar": {
+    "backgroundImage": "/uploads/1791970745224-未命名的设计_2_.png",
+    "announcements": []
+  },
+  "recycleBin": {
+    "teachers": [],
+    "members": [],
+    "partners": []
+  },
+  "operationHistory": {
+    "actions": [],
+    "maxHistory": 50
+  },
+  "members": {
+    "members": [
+      {
+        "id": 1761022374369,
+        "name": "新团员",
+        "title": "职位",
+        "bio": "个人简介",
+        "photo": "",
+        "isActive": false
+      }
+    ]
+  },
+  "site": {
+    "name": "温州城交交响乐团",
+    "tagline": "让交响乐在温州扎根"
+  },
+  "navigation": {
+    "main": [
+      {
+        "href": "/about",
+        "label": "乐团介绍"
+      },
+      {
+        "href": "/concerts",
+        "label": "演出公告"
+      },
+      {
+        "href": "/musicians",
+        "label": "乐团成员"
+      },
+      {
+        "href": "/academy",
+        "label": "乐队学院"
+      },
+      {
+        "href": "/media",
+        "label": "媒体库"
+      },
+      {
+        "href": "/partners",
+        "label": "合作单位"
+      },
+      {
+        "href": "/contact",
+        "label": "联系我们"
+      }
+    ],
+    "footer": [
+      {
+        "href": "/",
+        "label": "首页"
+      },
+      {
+        "href": "/about",
+        "label": "关于我们"
+      },
+      {
+        "href": "/musicians",
+        "label": "乐团成员"
+      },
+      {
+        "href": "/concerts",
+        "label": "演出日历"
+      },
+      {
+        "href": "/media",
+        "label": "媒体库"
+      },
+      {
+        "href": "/partners",
+        "label": "合作单位"
+      },
+      {
+        "href": "/academy",
+        "label": "乐队学院"
+      },
+      {
+        "href": "/contact",
+        "label": "联系我们"
+      }
+    ]
+  },
+  "media": {
+    "title": "媒体库",
+    "description": "记录温州城交交响乐团的精彩瞬间与演出视频",
+    "featuredPhotos": [
+      {
+        "id": "about-hero",
+        "title": "乐团介绍",
+        "url": "/uploads/1761673389714-28599d620e7d1f207d0bc351481fca.jpg",
+        "alt": "温州城交交响乐团"
+      },
+      {
+        "id": "chi-ruhuai",
+        "title": "池如淮",
+        "url": "/uploads/1763003546067-_____20251022160755_41_1.png",
+        "alt": "艺术总监 池如淮"
+      },
+      {
+        "id": "hou-moyao",
+        "title": "侯陌遥",
+        "url": "/uploads/1763003606370-_____20251022160738_40_1.jpg",
+        "alt": "常任指挥 侯陌遥"
+      },
+      {
+        "id": "chen-xiangyu",
+        "title": "陈湘予",
+        "url": "/uploads/1763003625505-_____20251022155841_29_1.jpg",
+        "alt": "小提琴首席 陈湘予"
+      },
+      {
+        "id": "zhao-guangwen",
+        "title": "赵光雯",
+        "url": "/uploads/1763003682149-_____20251022155842_30_1.jpg",
+        "alt": "大提琴首席 赵光雯"
+      },
+      {
+        "id": "liangzhu",
+        "title": "《梁祝》小提琴协奏之夜",
+        "url": "/uploads/1761674027626-6558.jpg_wh300.jpg",
+        "alt": "梁祝音乐会海报"
+      }
+    ],
+    "featuredVideos": [
+      {
+        "id": "homepage-video-1",
+        "title": "温城交乐队学院",
+        "url": "/uploads/1761118032682-______.mp4",
+        "description": "拉赫马尼诺夫第二号钢琴协奏曲第一乐章",
+        "type": "video"
+      },
+      {
+        "id": "homepage-video-2",
+        "title": "欢迎来到温城交乐队学院",
+        "url": "/uploads/1761118014442-_______6.21.mp4",
+        "description": "招生简章",
+        "type": "video"
+      }
+    ]
+  },
+  "contact": {
+    "title": "联系我们",
+    "description": "演出购票、合作洽谈与媒体联络，欢迎与温州城交交响乐团取得联系",
+    "phone": "+86 15669796156",
+    "email": "",
+    "address": "浙江省温州市清花西路130号（弄）7号",
+    "socials": [
+      {
+        "name": "查看演出公告",
+        "url": "/concerts"
+      },
+      {
+        "name": "学院招生联系",
+        "url": "/academy/contact"
+      }
+    ]
+  },
+  "seo": {
+    "defaultTitle": "温州城交交响乐团 - 让交响乐在温州扎根",
+    "defaultDescription": "温州城交交响乐团官方网站，专业交响乐演出，温城交乐队学院音乐教育",
+    "keywords": [
+      "温州城交交响乐团",
+      "交响乐",
+      "音乐教育",
+      "温城交乐队学院"
+    ]
+  },
+  "meta": {
+    "e2eMarker": "e2e-1792117230044"
+  }
+}
